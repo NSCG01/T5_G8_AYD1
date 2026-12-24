@@ -1,0 +1,19 @@
+digraph Despliegue {
+graph [rankdir=LR, bgcolor="white", pad="0.18", nodesep="0.4", ranksep="0.55", splines=polyline, compound=true];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#48635b", fontcolor="#243a31", margin="0.16,0.12"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#526b63", fontcolor="#354a43", arrowsize=0.85];
+subgraph cluster_cliente {
+label="«device» Equipo del estudiante"; fontname="DejaVu Sans"; fontsize=12; color="#91a89c"; style="rounded";
+browser [label="«executionEnvironment»\nNavegador web", fillcolor="#dbece3"];
+}
+subgraph cluster_host {
+label="«device» Equipo servidor"; fontname="DejaVu Sans"; fontsize=12; color="#91a89c"; style="rounded";
+subgraph cluster_runtime {
+label="«executionEnvironment»\nASP.NET Core 10 / Kestrel"; fontname="DejaVu Sans"; fontsize=11; color="#aab9d0"; style="rounded";
+app [label="«artifact»\nPideYa.Web.dll\nBibliotecas .NET", fillcolor="#dfe9f6"];
+}
+db [label="«artifact»\npideya.db\nArchivo SQLite", fillcolor="#f4e6d2", shape=cylinder];
+app -> db [label="EF Core / SQLite"];
+}
+browser -> app [label="HTTP local"];
+}
