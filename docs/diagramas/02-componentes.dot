@@ -1,0 +1,15 @@
+digraph Componentes {
+graph [rankdir=TB, bgcolor="transparent", pad="0.25", nodesep="0.65", ranksep="0.85", splines=polyline];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=15, color="#48635b", fontcolor="#243a31", margin="0.24,0.17"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#526b63", fontcolor="#354a43", arrowsize=0.85];
+web [label="«component»\nPideYa.Web\nMVC, Razor y acceso de demostración", fillcolor="#dbece3"];
+infra [label="«component»\nPideYa.Infrastructure\nEF Core, SQLite y repositorio", fillcolor="#f4e6d2"];
+app [label="«component»\nPideYa.Application\nServicios y contratos", fillcolor="#dfe9f6"];
+domain [label="«component»\nPideYa.Domain\nPedido, línea y producto", fillcolor="#f4e6d2"];
+{rank=same; infra; app;}
+web -> infra [label="referencia"];
+web -> app [label="referencia"];
+infra -> app [label="referencia"];
+infra -> domain [label="referencia"];
+app -> domain [label="referencia"];
+}
