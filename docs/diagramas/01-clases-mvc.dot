@@ -1,0 +1,53 @@
+digraph Clases {
+graph [rankdir=TB, bgcolor="transparent", pad="0.15", nodesep="0.32", ranksep="0.65", splines=polyline, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=9, color="#526b63", fontcolor="#354a43", arrowsize=0.75, constraint=false];
+crear [label=<<TABLE BORDER="1" COLOR="#48635b" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dbece3" ALIGN="CENTER"><FONT POINT-SIZE="9">«view»</FONT><BR/><B>Crear.cshtml</B></TD></TR></TABLE>>];
+mis [label=<<TABLE BORDER="1" COLOR="#48635b" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dbece3" ALIGN="CENTER"><FONT POINT-SIZE="9">«view»</FONT><BR/><B>MisPedidos.cshtml</B></TD></TR></TABLE>>];
+detalle [label=<<TABLE BORDER="1" COLOR="#48635b" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dbece3" ALIGN="CENTER"><FONT POINT-SIZE="9">«view»</FONT><BR/><B>Detalle.cshtml</B></TD></TR></TABLE>>];
+ctrl [label=<<TABLE BORDER="1" COLOR="#48635b" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dbece3" ALIGN="CENTER"><FONT POINT-SIZE="9">«controller»</FONT><BR/><B>PedidosController</B></TD></TR><TR><TD ALIGN="LEFT">Crear() / Crear(vm)<BR ALIGN="LEFT"/>MisPedidos()<BR ALIGN="LEFT"/>Detalle(id)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+vm [label=<<TABLE BORDER="1" COLOR="#48635b" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dbece3" ALIGN="CENTER"><FONT POINT-SIZE="9">«viewmodel»</FONT><BR/><B>CrearPedidoVm</B></TD></TR><TR><TD ALIGN="LEFT">Productos: List&lt;ProductoEntradaVm&gt;<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+entrada [label=<<TABLE BORDER="1" COLOR="#48635b" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dbece3" ALIGN="CENTER"><FONT POINT-SIZE="9">«viewmodel»</FONT><BR/><B>ProductoEntradaVm</B></TD></TR><TR><TD ALIGN="LEFT">ProductoId: int<BR ALIGN="LEFT"/>Cantidad: int<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+dto [label=<<TABLE BORDER="1" COLOR="#48635b" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dbece3" ALIGN="CENTER"><FONT POINT-SIZE="9">«DTO»</FONT><BR/><B>PedidoDto</B></TD></TR><TR><TD ALIGN="LEFT">Id, FechaLocal<BR ALIGN="LEFT"/>Estado, Total<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+detdto [label=<<TABLE BORDER="1" COLOR="#48635b" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dbece3" ALIGN="CENTER"><FONT POINT-SIZE="9">«DTO»</FONT><BR/><B>DetallePedidoDto</B></TD></TR><TR><TD ALIGN="LEFT">Id, FechaLocal, Estado<BR ALIGN="LEFT"/>Total, Lineas<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+iface [label=<<TABLE BORDER="1" COLOR="#48635b" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dfe9f6" ALIGN="CENTER"><FONT POINT-SIZE="9">«interface»</FONT><BR/><B>IPedidoService</B></TD></TR><TR><TD ALIGN="LEFT">CrearAsync(...)<BR ALIGN="LEFT"/>DelDiaAsync(carne, ct)<BR ALIGN="LEFT"/>DetalleAsync(id, carne, ct)<BR ALIGN="LEFT"/>MenuAsync(ct)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+svc [label=<<TABLE BORDER="1" COLOR="#48635b" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dfe9f6" ALIGN="CENTER"><FONT POINT-SIZE="9">«service»</FONT><BR/><B>PedidoService</B></TD></TR><TR><TD ALIGN="LEFT">CrearAsync(...)<BR ALIGN="LEFT"/>DelDiaAsync(...)<BR ALIGN="LEFT"/>DetalleAsync(...)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+repo [label=<<TABLE BORDER="1" COLOR="#48635b" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dfe9f6" ALIGN="CENTER"><FONT POINT-SIZE="9">«interface»</FONT><BR/><B>IPedidoRepository</B></TD></TR><TR><TD ALIGN="LEFT">GuardarAsync(...)<BR ALIGN="LEFT"/>DelDiaAsync(...)<BR ALIGN="LEFT"/>PorIdYCarneAsync(...)<BR ALIGN="LEFT"/>ProductosActivosAsync(ct)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ef [label=<<TABLE BORDER="1" COLOR="#48635b" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#f4e6d2" ALIGN="CENTER"><FONT POINT-SIZE="9">«repository»</FONT><BR/><B>PedidoRepositoryEf</B></TD></TR><TR><TD ALIGN="LEFT">GuardarAsync(...)<BR ALIGN="LEFT"/>DelDiaAsync(...)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+pedido [label=<<TABLE BORDER="1" COLOR="#48635b" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#f4e6d2" ALIGN="CENTER"><FONT POINT-SIZE="9">«entity»</FONT><BR/><B>Pedido</B></TD></TR><TR><TD ALIGN="LEFT">Id: int<BR ALIGN="LEFT"/>Carne: string<BR ALIGN="LEFT"/>FechaUtc: DateTime<BR ALIGN="LEFT"/>Estado: EstadoPedido<BR ALIGN="LEFT"/>Lineas: IReadOnlyCollection<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT">Agregar(producto, cantidad)<BR ALIGN="LEFT"/>CalcularTotal()<BR ALIGN="LEFT"/>RegistrarPago()<BR ALIGN="LEFT"/>MarcarListo()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+linea [label=<<TABLE BORDER="1" COLOR="#48635b" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#f4e6d2" ALIGN="CENTER"><FONT POINT-SIZE="9">«entity»</FONT><BR/><B>LineaPedido</B></TD></TR><TR><TD ALIGN="LEFT">Id, PedidoId, ProductoId: int<BR ALIGN="LEFT"/>NombreProducto: string<BR ALIGN="LEFT"/>PrecioUnitario: decimal<BR ALIGN="LEFT"/>Cantidad: int<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT">Subtotal()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+prod [label=<<TABLE BORDER="1" COLOR="#48635b" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#f4e6d2" ALIGN="CENTER"><FONT POINT-SIZE="9">«entity»</FONT><BR/><B>Producto</B></TD></TR><TR><TD ALIGN="LEFT">Id: int<BR ALIGN="LEFT"/>Nombre: string<BR ALIGN="LEFT"/>Precio: decimal<BR ALIGN="LEFT"/>Activo: bool<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+{rank=same; crear; mis; detalle;}
+crear -> mis [style=invis, constraint=true, weight=30];
+mis -> detalle [style=invis, constraint=true, weight=30];
+{rank=same; vm; ctrl; dto; detdto;}
+vm -> ctrl [style=invis, constraint=true, weight=30];
+ctrl -> dto [style=invis, constraint=true, weight=30];
+dto -> detdto [style=invis, constraint=true, weight=30];
+{rank=same; entrada; iface;}
+entrada -> iface [style=invis, constraint=true, weight=30];
+{rank=same; svc; repo; ef;}
+svc -> repo [style=invis, constraint=true, weight=30];
+repo -> ef [style=invis, constraint=true, weight=30];
+{rank=same; pedido; linea; prod;}
+pedido -> linea [style=invis, constraint=true, weight=30];
+linea -> prod [style=invis, constraint=true, weight=30];
+crear -> ctrl [style=invis, constraint=true, weight=8];
+ctrl -> iface [style=invis, constraint=true, weight=8];
+iface -> svc [style=invis, constraint=true, weight=8];
+svc -> pedido [style=invis, constraint=true, weight=8];
+ctrl -> crear [style=dashed, arrowhead=vee];
+ctrl -> mis [style=dashed, arrowhead=vee];
+ctrl -> detalle [style=dashed, arrowhead=vee];
+crear -> vm [style=dashed, arrowhead=vee];
+mis -> dto [style=dashed, arrowhead=vee];
+detalle -> detdto [style=dashed, arrowhead=vee];
+vm -> entrada [dir=both, arrowtail=diamond, arrowhead=none, headlabel="0..*"];
+ctrl -> iface [style=dashed, arrowhead=vee];
+svc -> iface [style=dashed, arrowhead=empty];
+svc -> repo [style=dashed, arrowhead=vee];
+ef -> repo [style=dashed, arrowhead=empty];
+svc -> pedido [style=dashed, arrowhead=vee];
+pedido -> linea [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="1..*"];
+linea -> prod [arrowhead=vee, taillabel="0..*", headlabel="1"];
+}
