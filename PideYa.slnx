@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PideYa.Application/PideYa.Application.csproj" />
+    <Project Path="src/PideYa.Domain/PideYa.Domain.csproj" />
+    <Project Path="src/PideYa.Infrastructure/PideYa.Infrastructure.csproj" />
+    <Project Path="src/PideYa.Web/PideYa.Web.csproj" />
+  </Folder>
+</Solution>
