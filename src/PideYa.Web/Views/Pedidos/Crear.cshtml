@@ -1,0 +1,27 @@
+@model CrearPedidoVm
+@{ ViewData["Title"] = "Armar pedido"; }
+<section class="card">
+    <p class="eyebrow">HU-01 · Menú</p>
+    <h1>Armar pedido</h1>
+    <p>Seleccione de 0 a 10 unidades por producto. El total se calcula al confirmar.</p>
+    <form asp-action="Crear" method="post">
+        <div asp-validation-summary="All" class="errors"></div>
+        @for (var i = 0; i < Model.Productos.Count; i++)
+        {
+            <div class="product">
+                <input type="hidden" asp-for="Productos[i].ProductoId" />
+                <div><strong>@Model.Productos[i].Nombre</strong><br /><span class="muted">Q @Model.Productos[i].Precio.ToString("F2")</span></div>
+                <div><label asp-for="Productos[i].Cantidad">Cantidad</label>
+                <input asp-for="Productos[i].Cantidad" type="number" min="0" max="10" required /></div>
+            </div>
+        }
+        @if (Model.Productos.Count == 0)
+        {
+            <p>No hay productos disponibles.</p>
+        }
+        else
+        {
+            <button type="submit">Confirmar pedido</button>
+        }
+    </form>
+</section>
