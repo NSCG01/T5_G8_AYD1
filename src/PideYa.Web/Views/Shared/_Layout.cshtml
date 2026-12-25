@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Mini PideYa</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="shell" aria-label="Navegación principal">
+            <a class="brand" asp-controller="Pedidos" asp-action="Crear">Mini PideYa</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Pedidos" asp-action="Crear">Armar pedido</a>
+                <a asp-controller="Pedidos" asp-action="MisPedidos">Mis pedidos</a>
+                <span class="identity">Carné @User.Identity.Name</span>
+                <form asp-controller="Cuenta" asp-action="Salir" method="post">
+                    <button class="quiet" type="submit">Salir</button>
+                </form>
+            }
+        </nav>
+    </header>
+    <main class="shell">@RenderBody()</main>
+    <footer class="shell">Mini PideYa · Cafetería estudiantil</footer>
+</body>
+</html>
