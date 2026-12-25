@@ -1,0 +1,26 @@
+@model IReadOnlyList<PedidoDto>
+@{ ViewData["Title"] = "Mis pedidos"; }
+<section class="card">
+    <p class="eyebrow">HU-05 · Seguimiento</p>
+    <h1>Mis pedidos de hoy</h1>
+    @if (Model.Count == 0)
+    {
+        <p>Aún no tienes pedidos hoy.</p>
+    }
+    else
+    {
+        @foreach (var p in Model)
+        {
+            <article class="order">
+                <div><a asp-action="Detalle" asp-route-id="@p.Id">Pedido #@p.Id</a>
+                <p class="muted">@p.FechaLocal.ToString("dd/MM/yyyy HH:mm")</p></div>
+                <div><strong>@p.Estado</strong><p>Q @p.Total.ToString("F2")</p></div>
+                @if (p.Estado == EstadoPedido.Listo)
+                {
+                    <p class="ready">¡Pasa a recoger!</p>
+                }
+            </article>
+        }
+    }
+    <a asp-action="Crear">Armar otro pedido</a>
+</section>

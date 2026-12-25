@@ -1,0 +1,22 @@
+@model DetallePedidoDto
+@{ ViewData["Title"] = "Detalle del pedido"; }
+<section class="card">
+    <p class="eyebrow">Confirmación</p>
+    <h1>Pedido #@Model.Id</h1>
+    <p>@Model.FechaLocal.ToString("dd/MM/yyyy HH:mm") · @Model.Estado</p>
+    @if (Model.Estado == EstadoPedido.Listo)
+    {
+        <p class="ready">¡Pasa a recoger!</p>
+    }
+    <table>
+        <thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Subtotal</th></tr></thead>
+        <tbody>
+        @foreach (var l in Model.Lineas)
+        {
+            <tr><td>@l.Nombre</td><td>@l.Cantidad</td><td>Q @l.PrecioUnitario.ToString("F2")</td><td>Q @l.Subtotal.ToString("F2")</td></tr>
+        }
+        </tbody>
+    </table>
+    <p class="total">Total · Q @Model.Total.ToString("F2")</p>
+    <a asp-action="MisPedidos">Ver mis pedidos de hoy</a>
+</section>
