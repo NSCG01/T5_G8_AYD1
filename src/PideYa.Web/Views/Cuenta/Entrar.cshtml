@@ -1,0 +1,14 @@
+@model EntrarVm
+@{ ViewData["Title"] = "Ingresar"; }
+<section class="card narrow">
+    <p class="eyebrow">Acceso de demostración</p>
+    <h1>Ingresar a PideYa</h1>
+    <p>Escriba su carné para armar pedidos y consultar los del día.</p>
+    <form asp-action="Entrar" method="post">
+        <div asp-validation-summary="All" class="errors"></div>
+        <label asp-for="Carne">Carné</label>
+        <input asp-for="Carne" inputmode="numeric" autocomplete="username" maxlength="12" required />
+        <button type="submit">Ingresar</button>
+    </form>
+    <p class="muted">Para probar los datos iniciales use 20260001 o 20260002. Este acceso es solo para la demostración académica.</p>
+</section>
